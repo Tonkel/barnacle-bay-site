@@ -35,10 +35,11 @@ The clips were played by a script with an unkillable level 16 pirate, so do not 
 - Performance is only known on that Mac (120 fps). It uses Godot's Forward+ renderer, so an old laptop may struggle.
 - The interface uses system fonts, so lettering will look different on Windows.
 
-To rebuild, from the game's folder (`/Users/tonk/Desktop/sandbox/test-diablo`), into folders that already exist:
+Both zips also hold `LICENSE.txt` (all rights reserved, free to play) and `THIRD-PARTY-LICENSES.txt`, which Godot's license requires. Keep both in every release.
+
+To rebuild both zips, licenses included, from the game's folder (`/Users/tonk/Desktop/sandbox/test-diablo`):
 ```
-godot --headless --path . --export-release Windows "<folder>/Barnacle Bay.exe"
-godot --headless --path . --export-release Mac "<folder>/BarnacleBay-Mac.zip"
+tools/release.sh /Users/tonk/Desktop/sandbox/barnacle-bay-site/downloads
 ```
 To re-record a clip (`fight`, `boss`, `raid`, `kraken`) or the stills (`stills`, without `--write-movie`), then encode it:
 ```
@@ -46,6 +47,9 @@ BB_NOSAVE=1 godot --path . --fixed-fps 30 --write-movie /tmp/fight.avi -s tools/
 blender -b --python tools/encode_clip.py -- /tmp/fight.avi /tmp/fight.mp4 0 0
 ```
 Always set `BB_NOSAVE=1` when running the game from a script, or it writes over the owner's save.
+
+## License line for the page
+Put this in the footer, linking to `LICENSE.txt`: "© 2026 Tonkel. All rights reserved. Free to play, not to copy, re-upload or modify. Made with Godot Engine."
 
 ## Facts for the page
 **What it is:** a single-player action RPG in the style of Diablo. You are a pirate in a tropical sci-fi world of barnacled aliens. It saves by itself. No music yet, only sound effects.

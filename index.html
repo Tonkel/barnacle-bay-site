@@ -225,6 +225,24 @@
       url("media/islands/storm.jpg") center / cover;
   }
   #download h2::after { display: none; }
+  #unlock label { display: block; margin-bottom: .6rem; }
+  #unlock input {
+    width: min(100%, 20rem);
+    margin-bottom: 1.4rem;
+    padding: .7rem 1rem;
+    font: 600 1.2rem/1.3 ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--deep);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+  }
+  #unlock input::placeholder { color: var(--muted); opacity: .6; }
+  #unlock button { border: 0; cursor: pointer; }
+  #unlock button:disabled { opacity: .5; cursor: wait; }
+  #unlock-status { min-height: 1.6em; margin: 1rem 0 0; color: var(--cyan); }
   #download .two { text-align: left; margin-top: 2.2rem; }
   #download .card { background: rgba(16, 50, 59, .88); }
   ol { margin: .6rem 0 0; padding-left: 1.3rem; }
@@ -250,8 +268,7 @@
     <h1>Barnacle Bay</h1>
     <p class="tagline">Cutlass, blunderbuss and a parrot in a tropical sci-fi world of barnacled aliens. Five islands, five bosses, and a ship of your own.</p>
     <div class="buttons">
-      <a class="button" href="https://github.com/Tonkel/barnacle-bay-site/releases/latest/download/BarnacleBay-Windows.zip">Download for Windows<small>64-bit, about 70 MB</small></a>
-      <a class="button" href="https://github.com/Tonkel/barnacle-bay-site/releases/latest/download/BarnacleBay-Mac.zip">Download for Mac<small>Apple silicon and Intel, about 90 MB</small></a>
+      <a class="button" href="#download">Download the game<small>Windows and Mac, with a code</small></a>
     </div>
     <p class="note">Free. <a href="#download">First time opening it? Read this.</a></p>
   </div>
@@ -389,10 +406,15 @@
 <section id="download">
   <div class="panel">
     <h2>Set sail</h2>
-    <div class="buttons">
-      <a class="button" href="https://github.com/Tonkel/barnacle-bay-site/releases/latest/download/BarnacleBay-Windows.zip">Download for Windows<small>64-bit, about 70 MB</small></a>
-      <a class="button" href="https://github.com/Tonkel/barnacle-bay-site/releases/latest/download/BarnacleBay-Mac.zip">Download for Mac<small>Apple silicon and Intel, about 90 MB</small></a>
-    </div>
+    <form id="unlock">
+      <label for="code">Enter the code you were given</label>
+      <input id="code" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+      <div class="buttons">
+        <button class="button" value="windows">Download for Windows<small>64-bit, about 70 MB</small></button>
+        <button class="button" value="mac">Download for Mac<small>Apple silicon and Intel, about 90 MB</small></button>
+      </div>
+      <p id="unlock-status" role="status"></p>
+    </form>
     <div class="grid two">
       <div class="card"><div class="body">
         <h3>Opening it on Windows</h3>
@@ -419,5 +441,6 @@
 
 <footer class="note">&copy; 2026 Tonkel. <a href="LICENSE.txt">All rights reserved.</a> Free to play, not to copy, re-upload or modify. Made with Godot Engine.</footer>
 
+<script type="module" src="unlock.js"></script>
 </body>
 </html>

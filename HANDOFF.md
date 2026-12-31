@@ -37,10 +37,7 @@ The clips were played by a script with an unkillable level 16 pirate, so do not 
 
 Both zips also hold `LICENSE.txt` (all rights reserved, free to play) and `THIRD-PARTY-LICENSES.txt`, which Godot's license requires. Keep both in every release.
 
-To rebuild both zips, licenses included, from the game's folder (`/Users/tonk/Desktop/sandbox/test-diablo`):
-```
-tools/release.sh /Users/tonk/Desktop/sandbox/barnacle-bay-site/downloads
-```
+Builds are made and released in the game's folder (`/Users/tonk/Desktop/sandbox/test-diablo`, repository `barnacle-bay`, private) with `tools/release.sh`, which keeps each version's zips on that repository's private GitHub release. See its README.
 To re-record a clip (`fight`, `boss`, `raid`, `kraken`) or the stills (`stills`, without `--write-movie`), then encode it:
 ```
 BB_NOSAVE=1 godot --path . --fixed-fps 30 --write-movie /tmp/fight.avi -s tools/clips.gd -- fight
@@ -50,9 +47,10 @@ Always set `BB_NOSAVE=1` when running the game from a script, or it writes over 
 
 ## The download code
 The owner wants only people with a code to be able to download. The zips are encrypted (AES-256, key made from the code) into `locked/`, and `unlock.js` unlocks them in the browser. The public files are useless without the code.
-- `node tools/lock.mjs` after every new build. `node tools/lock.mjs new` to change the code.
+- `tools/publish.sh v1.1.0` fetches that released version's zips into `downloads/`, locks them with the current code and puts the site online, from `main` only. The same command with an older version (`tools/publish.sh v1.0.0`) undoes an update. `--dry` first does everything except go online. **Publish only when the owner asks.**
+- `node tools/lock.mjs new` changes the code. Everyone then needs the new one. Publish again afterwards.
 - The code is in `downloads/CODE.txt`, only on the owner's Mac. **Never commit, print on the page or publish the code or the plain zips.**
-- `tools/publish.sh` puts the site online from the `gh-pages` branch, which holds a single commit replaced each time. `locked/` is ignored on `main`, because every build would add about 160 MB of history. A push to `main` alone does not change the live site.
+- The site is served from the `gh-pages` branch, which holds a single commit replaced each time. `locked/` is ignored on `main`, because every build would add about 160 MB of history. A push to `main` alone does not change the live site.
 - **Do not make a GitHub Release with the plain zips**: this repository is public, so that would skip the code.
 - Unlocking needs https or localhost; it does not work when `index.html` is opened as a file.
 

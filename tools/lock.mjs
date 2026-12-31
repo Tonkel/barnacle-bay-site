@@ -23,7 +23,7 @@ const seal = async (label, data) => {
 rmSync('locked', { recursive: true, force: true });
 mkdirSync('locked');
 const [iv, data] = await seal('check', enc.encode('ok'));
-const out = { salt: b64(salt), iterations, check: { iv, data: b64(data) }, files: {} };
+const out = { version: process.env.VERSION || '', salt: b64(salt), iterations, check: { iv, data: b64(data) }, files: {} };
 for (const [which, name] of Object.entries(FILES)) {
   const zip = readFileSync(`downloads/${name}`), n = Math.ceil(zip.length / PART), parts = [];
   for (let i = 0; i < n; i++) {

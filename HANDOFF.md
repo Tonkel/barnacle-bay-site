@@ -1,0 +1,79 @@
+# Handoff: Barnacle Bay download site
+
+## What the owner asked for
+A site that hosts the game so their brother and a friend can download it from the browser, with a preview, a description and clips. It should cost nothing, and live in its own repository, separate from the game.
+
+## State on 2026-12-31
+- **Done:** Windows and Mac builds, four clips with poster images, clean screenshots of every island and boss.
+- **Not started:** the page. Nothing is published. The repository is private.
+
+## The plan discussed with the owner
+1. Build one page: title, short description, clips, the five islands, controls, a **Download for Windows** and a **Download for Mac** button, and steps for opening the game the first time.
+2. Let the owner see it running locally.
+3. Publish **only after the owner approves**: page on GitHub Pages, zips on GitHub Releases, buttons linking to `releases/latest/download/<file>` so the links survive updates.
+
+Open points for the owner:
+- On a free GitHub account, Pages needs this repository to be public. Release downloads for people without access need that too. The game's repository can stay private.
+- Pages has no password, and the address includes the GitHub username unless they buy a domain. itch.io is the alternative: free, with a page password.
+
+## Files
+| Path | What it is |
+|---|---|
+| `media/clips/*.mp4` + `.jpg` | 1280x720, 30 fps, silent H.264, 2 to 4 MB each, with poster. `fight` jungle dungeon, `boss` Old Splitjaw, `raid` ship battle, `kraken` kraken attack |
+| `media/islands/*.jpg` | Town on each island, no interface, 1600x900 |
+| `media/bosses/*.jpg` | Boss arena on each island, same size |
+| `downloads/` | The two zips. **Not in git** (too big), so only on the owner's Mac at `/Users/tonk/Desktop/sandbox/barnacle-bay-site/downloads/` |
+
+The clips were played by a script with an unkillable level 16 pirate, so do not present them as real play.
+
+## The builds
+- `BarnacleBay-Windows.zip`: one `.exe`, 64-bit. **Never run on Windows.** Its game data loads without errors on the Mac, which is all that has been checked.
+- `BarnacleBay-Mac.zip`: one `.app` for Apple silicon and Intel. It opened and ran on the owner's Mac (M5 Pro, macOS 26). Its declared minimum is macOS 13 on Apple silicon, 11 on Intel.
+- Neither is signed by a registered developer, so the first launch shows a warning. Put these steps beside the buttons:
+  - **Windows:** More info, then Run anyway.
+  - **Mac:** open it once, then System Settings > Privacy & Security > Open Anyway.
+- Performance is only known on that Mac (120 fps). It uses Godot's Forward+ renderer, so an old laptop may struggle.
+- The interface uses system fonts, so lettering will look different on Windows.
+
+To rebuild, from the game's folder (`/Users/tonk/Desktop/sandbox/test-diablo`), into folders that already exist:
+```
+godot --headless --path . --export-release Windows "<folder>/Barnacle Bay.exe"
+godot --headless --path . --export-release Mac "<folder>/BarnacleBay-Mac.zip"
+```
+To re-record a clip (`fight`, `boss`, `raid`, `kraken`) or the stills (`stills`, without `--write-movie`), then encode it:
+```
+BB_NOSAVE=1 godot --path . --fixed-fps 30 --write-movie /tmp/fight.avi -s tools/clips.gd -- fight
+blender -b --python tools/encode_clip.py -- /tmp/fight.avi /tmp/fight.mp4 0 0
+```
+Always set `BB_NOSAVE=1` when running the game from a script, or it writes over the owner's save.
+
+## Facts for the page
+**What it is:** a single-player action RPG in the style of Diablo. You are a pirate in a tropical sci-fi world of barnacled aliens. It saves by itself. No music yet, only sound effects.
+
+**Skills:** cutlass slash, blunderbuss, piercing harpoon gun, grappling hook, whirlwind, and a parrot that carries you.
+
+**The ship:** earned through quests, then painted and upgraded. You walk the deck, steer, fire the cannons, fish (20 kinds) and meet krakens, raiders, storms, whirlpools and meteor showers.
+
+| Island | File | Dungeon | Boss |
+|---|---|---|---|
+| Barnacle Bay | `bay` | The Drowned Hull | Old Splitjaw |
+| Verdant Maw (rainforest) | `jungle` | The Rootbound Temple | Mother Bloom |
+| Cinderjaw (volcano) | `volcano` | The Emberforge | The Kiln King |
+| The Pale Shelf (glacier) | `glacier` | The Frostvault | Saint Pallid |
+| Eyewall (maelstrom) | `storm` | The Throat | The Admiral Below |
+
+**Controls**
+| Input | Action |
+|---|---|
+| Left click | Move, attack, talk, pick up |
+| Right click | Blunderbuss |
+| Q, W, E, R | Harpoon, grapple, whirlwind (hold), parrot |
+| 1 or Space | Drink rum to heal |
+| F | Pick up everything nearby, or use what is close |
+| T | Portal home |
+| I, M, L | Bag, sea chart, fish log |
+| A, D / W, S | At sea: steer / sails |
+| G | Fish |
+| H | Controls, in game |
+
+**Look:** dark teal panels (`#10323b`, `#0d3a4a`), gold headings (about `#e8b04a`), cyan accents (`#3df5e0`). The game's title lettering is Copperplate.

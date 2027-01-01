@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barnacle Bay</title>
+<meta name="description" content="A single-player pirate action RPG in a tropical sci-fi world of barnacled aliens. Free download for Windows and Mac.">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --deep: #061a20;
+    --panel: #10323b;
+    --panel-2: #0d3a4a;
+    --line: #1d5262;
+    --gold: #e8b04a;
+    --gold-hi: #ffd98a;
+    --cyan: #3df5e0;
+    --text: #dcebe9;
+    --muted: #8fb3b5;
+    --title: Copperplate, "Copperplate Gothic Bold", "Copperplate Gothic Light", Georgia, serif;
+    --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 17px/1.6 var(--body);
+    background:
+      radial-gradient(900px 500px at 85% 30%, rgba(61, 245, 224, .06), transparent 70%),
+      radial-gradient(900px 600px at 10% 65%, rgba(232, 176, 74, .05), transparent 70%),
+      var(--deep);
+  }
+  img, video { display: block; width: 100%; height: auto; }
+  a { color: var(--cyan); }
+  h1, h2, h3, .title {
+    font-family: var(--title);
+    color: var(--gold);
+    letter-spacing: .05em;
+    line-height: 1.15;
+    margin: 0;
+  }
+  h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin-bottom: 1.4rem; }
+  h2::after {
+    content: "";
+    display: block;
+    width: 5rem;
+    height: 2px;
+    margin-top: .6rem;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+  h3 { font-size: 1.35rem; }
+  section { max-width: 1100px; margin: 0 auto; padding: 5rem 1.25rem 0; }
+  .lede { max-width: 44rem; margin: 0 0 1.75rem; font-size: 1.1rem; }
+  .note { color: var(--muted); font-size: .9rem; }
+
+  /* Top bar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: .6rem 1.25rem;
+    background: rgba(6, 26, 32, .82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(232, 176, 74, .25);
+  }
+  nav .title { font-size: 1.2rem; text-decoration: none; margin-right: auto; }
+  nav a.link { color: var(--text); text-decoration: none; font-size: .95rem; }
+  nav a.link:hover, nav a.link:focus-visible { color: var(--cyan); }
+  nav .button { padding: .4rem 1rem; font-size: .95rem; box-shadow: none; }
+  @media (max-width: 720px) { nav a.link { display: none; } }
+
+  /* Hero */
+  .hero {
+    min-height: min(92vh, 860px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 4rem 1.25rem 6rem;
+    background:
+      linear-gradient(rgba(6, 26, 32, .1), rgba(6, 26, 32, .35) 55%, var(--deep)),
+      radial-gradient(ellipse 60% 55% at 50% 45%, rgba(6, 26, 32, .78), transparent 75%),
+      url("media/islands/bay.jpg") center / cover;
+  }
+  .kicker {
+    color: var(--cyan);
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    margin: 0 0 .8rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 11vw, 6.75rem);
+    background: linear-gradient(var(--gold-hi), var(--gold) 55%, #b97f27);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 2px rgba(0, 0, 0, .65)) drop-shadow(0 0 28px rgba(0, 0, 0, .6));
+  }
+  .hero .tagline { max-width: 36rem; margin: 1.1rem auto 2.2rem; font-size: 1.2rem; text-shadow: 0 2px 10px rgba(0, 0, 0, .9); }
+  .hero .note { margin: 1.4rem 0 0; text-shadow: 0 2px 8px rgba(0, 0, 0, .9); }
+
+  /* Buttons */
+  .buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .button {
+    display: inline-block;
+    padding: .85rem 1.7rem;
+    border-radius: 8px;
+    background: linear-gradient(var(--gold-hi), var(--gold));
+    color: #1b1405;
+    font-family: var(--title);
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: .04em;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .5);
+    transition: transform .15s, filter .15s;
+  }
+  .button:hover, .button:focus-visible { transform: translateY(-2px); filter: brightness(1.08); }
+  .button small { display: block; font: 400 .78rem/1.4 var(--body); letter-spacing: 0; opacity: .8; }
+
+  /* Cards */
+  .grid { display: grid; gap: 1.25rem; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .card {
+    background: linear-gradient(var(--panel), #0c2a32);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+  }
+  .card .body { padding: 1.2rem 1.4rem 1.4rem; }
+  .card p { margin: .5rem 0 0; }
+  figure { margin: 0; }
+
+  kbd {
+    display: inline-block;
+    min-width: 2rem;
+    padding: .1rem .5rem;
+    border: 1px solid #2c6b7d;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    background: var(--panel-2);
+    color: var(--cyan);
+    font: 600 .85rem/1.5 var(--body);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Skills */
+  .skills { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .55rem; }
+  .skills li { display: flex; align-items: center; gap: .8rem; }
+  .skills kbd { flex: 0 0 5.6rem; }
+
+  /* Clips */
+  .clips { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+  .clips video { aspect-ratio: 16 / 9; background: #000; }
+  .clips figcaption { padding: .8rem 1.2rem 1rem; font-family: var(--title); letter-spacing: .04em; color: var(--gold); font-size: 1.1rem; }
+  .clips + .note { margin-top: 1rem; }
+
+  /* Islands */
+  .island {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.9fr);
+    gap: 1.75rem;
+    align-items: center;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .island:nth-of-type(even) { grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr); }
+  .island:nth-of-type(even) .info { order: 2; }
+  .island .info { border-left: 3px solid var(--accent); padding-left: 1.1rem; }
+  .island .tag { color: var(--accent); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
+  .island h3 { font-size: 1.7rem; margin: .15rem 0 .7rem; }
+  .island dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; }
+  .island dt { color: var(--muted); }
+  .island dd { margin: 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .shot {
+    position: relative;
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  .shot img { aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s; }
+  .shot:hover img, .shot:focus-visible img { transform: scale(1.05); }
+  .shot span {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 1.6rem .9rem .55rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .8));
+    color: #fff;
+    font-size: .85rem;
+    letter-spacing: .04em;
+  }
+  @media (max-width: 760px) {
+    .island, .island:nth-of-type(even) { grid-template-columns: 1fr; gap: 1rem; }
+    .island:nth-of-type(even) .info { order: 0; }
+  }
+
+  /* Controls */
+  .controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 2.5rem; margin: 0; }
+  .controls div { display: flex; align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .controls dt { flex: 0 0 11rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; color: var(--muted); }
+  .controls dd { margin: 0; }
+
+  /* Download */
+  #download .panel {
+    padding: 2.5rem 1.5rem;
+    border: 1px solid rgba(232, 176, 74, .45);
+    border-radius: 14px;
+    text-align: center;
+    background:
+      linear-gradient(rgba(6, 26, 32, .86), rgba(6, 26, 32, .94)),
+      url("media/islands/storm.jpg") center / cover;
+  }
+  #download h2::after { display: none; }
+  #unlock label { display: block; margin-bottom: .6rem; }
+  #unlock input {
+    width: min(100%, 20rem);
+    margin-bottom: 1.4rem;
+    padding: .7rem 1rem;
+    font: 600 1.2rem/1.3 ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--deep);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+  }
+  #unlock input::placeholder { color: var(--muted); opacity: .6; }
+  #unlock button { border: 0; cursor: pointer; }
+  #unlock button:disabled { opacity: .5; cursor: wait; }
+  #unlock-status { min-height: 1.6em; margin: 1rem 0 0; color: var(--cyan); }
+  #download .two { text-align: left; margin-top: 2.2rem; }
+  #download .card { background: rgba(16, 50, 59, .88); }
+  ol { margin: .6rem 0 0; padding-left: 1.3rem; }
+  li + li { margin-top: .35rem; }
+
+  footer { text-align: center; padding: 4rem 1.25rem 2.5rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="title" href="#top">Barnacle Bay</a>
+  <a class="link" href="#about">The game</a>
+  <a class="link" href="#clips">Clips</a>
+  <a class="link" href="#islands">Islands</a>
+  <a class="link" href="#controls">Controls</a>
+  <a class="button" href="#download">Download</a>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <p class="kicker">A pirate action RPG</p>
+    <h1>Barnacle Bay</h1>
+    <p class="tagline">Cutlass, blunderbuss and a parrot in a tropical sci-fi world of barnacled aliens. Five islands, five bosses, and a ship of your own.</p>
+    <div class="buttons">
+      <a class="button" href="#download">Download the game<small>Windows and Mac, with a code</small></a>
+    </div>
+    <p class="note">Free. <a href="#download">First time opening it? Read this.</a></p>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <h2>The game</h2>
+  <p class="lede">Barnacle Bay is a single-player action RPG in the style of Diablo. You play a pirate: click to move and fight, clear dungeons, and take down the boss on each island. The game saves by itself. There is no music yet, only sound effects.</p>
+  <div class="grid two">
+    <div class="card"><div class="body">
+      <h3>Skills</h3>
+      <ul class="skills">
+        <li><kbd>Left click</kbd> Cutlass slash</li>
+        <li><kbd>Right click</kbd> Blunderbuss</li>
+        <li><kbd>Q</kbd> Piercing harpoon gun</li>
+        <li><kbd>W</kbd> Grappling hook</li>
+        <li><kbd>E</kbd> Whirlwind</li>
+        <li><kbd>R</kbd> A parrot that carries you</li>
+      </ul>
+    </div></div>
+    <div class="card"><div class="body">
+      <h3>The ship</h3>
+      <p>You earn a ship through quests, then paint and upgrade it. Walk the deck, steer, fire the cannons and fish for 20 kinds of catch.</p>
+      <p>Out at sea you will meet krakens, raiders, storms, whirlpools and meteor showers.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="clips">
+  <h2>Clips</h2>
+  <div class="grid clips">
+    <figure class="card">
+      <video controls muted playsinline preload="none" poster="media/clips/fight.jpg" src="media/clips/fight.mp4"></video>
+      <figcaption>Fighting through the jungle dungeon</figcaption>
+    </figure>
+    <figure class="card">
+      <video controls muted playsinline preload="none" poster="media/clips/boss.jpg" src="media/clips/boss.mp4"></video>
+      <figcaption>The boss of the bay, Old Splitjaw</figcaption>
+    </figure>
+    <figure class="card">
+      <video controls muted playsinline preload="none" poster="media/clips/raid.jpg" src="media/clips/raid.mp4"></video>
+      <figcaption>A ship battle with raiders</figcaption>
+    </figure>
+    <figure class="card">
+      <video controls muted playsinline preload="none" poster="media/clips/kraken.jpg" src="media/clips/kraken.mp4"></video>
+      <figcaption>A kraken attack</figcaption>
+    </figure>
+  </div>
+  <p class="note">The clips are staged: a script played them with a level 16 pirate who cannot die. They have no sound.</p>
+</section>
+
+<section id="islands">
+  <h2>The five islands</h2>
+  <p class="lede">Each island has a town, a dungeon and a boss. Click a picture to see it full size.</p>
+
+  <article class="island" style="--accent: #f0c874">
+    <div class="info">
+      <span class="tag">Home port</span>
+      <h3>Barnacle Bay</h3>
+      <dl><dt>Dungeon</dt><dd>The Drowned Hull</dd><dt>Boss</dt><dd>Old Splitjaw</dd></dl>
+    </div>
+    <div class="shots">
+      <a class="shot" href="media/islands/bay.jpg"><img src="media/islands/bay.jpg" alt="The town on Barnacle Bay" loading="lazy"><span>The town</span></a>
+      <a class="shot" href="media/bosses/bay.jpg"><img src="media/bosses/bay.jpg" alt="Old Splitjaw's arena" loading="lazy"><span>Old Splitjaw's arena</span></a>
+    </div>
+  </article>
+
+  <article class="island" style="--accent: #7fe05a">
+    <div class="info">
+      <span class="tag">Rainforest</span>
+      <h3>Verdant Maw</h3>
+      <dl><dt>Dungeon</dt><dd>The Rootbound Temple</dd><dt>Boss</dt><dd>Mother Bloom</dd></dl>
+    </div>
+    <div class="shots">
+      <a class="shot" href="media/islands/jungle.jpg"><img src="media/islands/jungle.jpg" alt="The town on Verdant Maw" loading="lazy"><span>The town</span></a>
+      <a class="shot" href="media/bosses/jungle.jpg"><img src="media/bosses/jungle.jpg" alt="Mother Bloom's arena" loading="lazy"><span>Mother Bloom's arena</span></a>
+    </div>
+  </article>
+
+  <article class="island" style="--accent: #ff8a3c">
+    <div class="info">
+      <span class="tag">Volcano</span>
+      <h3>Cinderjaw</h3>
+      <dl><dt>Dungeon</dt><dd>The Emberforge</dd><dt>Boss</dt><dd>The Kiln King</dd></dl>
+    </div>
+    <div class="shots">
+      <a class="shot" href="media/islands/volcano.jpg"><img src="media/islands/volcano.jpg" alt="The town on Cinderjaw" loading="lazy"><span>The town</span></a>
+      <a class="shot" href="media/bosses/volcano.jpg"><img src="media/bosses/volcano.jpg" alt="The Kiln King's arena" loading="lazy"><span>The Kiln King's arena</span></a>
+    </div>
+  </article>
+
+  <article class="island" style="--accent: #9fe3ff">
+    <div class="info">
+      <span class="tag">Glacier</span>
+      <h3>The Pale Shelf</h3>
+      <dl><dt>Dungeon</dt><dd>The Frostvault</dd><dt>Boss</dt><dd>Saint Pallid</dd></dl>
+    </div>
+    <div class="shots">
+      <a class="shot" href="media/islands/glacier.jpg"><img src="media/islands/glacier.jpg" alt="The town on The Pale Shelf" loading="lazy"><span>The town</span></a>
+      <a class="shot" href="media/bosses/glacier.jpg"><img src="media/bosses/glacier.jpg" alt="Saint Pallid's arena" loading="lazy"><span>Saint Pallid's arena</span></a>
+    </div>
+  </article>
+
+  <article class="island" style="--accent: #8f9bff">
+    <div class="info">
+      <span class="tag">Maelstrom</span>
+      <h3>Eyewall</h3>
+      <dl><dt>Dungeon</dt><dd>The Throat</dd><dt>Boss</dt><dd>The Admiral Below</dd></dl>
+    </div>
+    <div class="shots">
+      <a class="shot" href="media/islands/storm.jpg"><img src="media/islands/storm.jpg" alt="The town on Eyewall" loading="lazy"><span>The town</span></a>
+      <a class="shot" href="media/bosses/storm.jpg"><img src="media/bosses/storm.jpg" alt="The Admiral Below's arena" loading="lazy"><span>The Admiral Below's arena</span></a>
+    </div>
+  </article>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <dl class="grid controls">
+    <div><dt><kbd>Left click</kbd></dt><dd>Move, attack, talk, pick up</dd></div>
+    <div><dt><kbd>Right click</kbd></dt><dd>Blunderbuss</dd></div>
+    <div><dt><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd></dt><dd>Harpoon, grapple, whirlwind (hold), parrot</dd></div>
+    <div><dt><kbd>1</kbd> or <kbd>Space</kbd></dt><dd>Drink rum to heal</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>Pick up everything nearby, or use what is close</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Portal home</dd></div>
+    <div><dt><kbd>I</kbd><kbd>M</kbd><kbd>L</kbd></dt><dd>Bag, sea chart, fish log</dd></div>
+    <div><dt><kbd>A</kbd><kbd>D</kbd> / <kbd>W</kbd><kbd>S</kbd></dt><dd>At sea: steer / sails</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Fish</dd></div>
+    <div><dt><kbd>H</kbd></dt><dd>Show the controls in the game</dd></div>
+  </dl>
+</section>
+
+<section id="download">
+  <div class="panel">
+    <h2>Set sail</h2>
+    <form id="unlock">
+      <label for="code">Enter the code you were given</label>
+      <input id="code" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+      <div class="buttons">
+        <button class="button" value="windows">Download for Windows<small>64-bit, about 70 MB</small></button>
+        <button class="button" value="mac">Download for Mac<small>Apple silicon and Intel, about 90 MB</small></button>
+      </div>
+      <p id="unlock-status" role="status"></p>
+    </form>
+    <div class="grid two">
+      <div class="card"><div class="body">
+        <h3>Opening it on Windows</h3>
+        <ol>
+          <li>Unzip the download and run <strong>Barnacle Bay.exe</strong>.</li>
+          <li>Windows shows a blue "Windows protected your PC" warning. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        </ol>
+        <p class="note">Needs 64-bit Windows.</p>
+      </div></div>
+      <div class="card"><div class="body">
+        <h3>Opening it on a Mac</h3>
+        <ol>
+          <li>Unzip the download and open the app once. macOS refuses to open it.</li>
+          <li>Go to <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>.</li>
+        </ol>
+        <p class="note">Needs macOS 13 or later on Apple silicon, macOS 11 or later on Intel.</p>
+      </div></div>
+    </div>
+    <p class="note">The warnings appear because the game is not signed by a registered developer. It may run slowly on an old laptop.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="note">&copy; 2026 Tonkel. <a href="LICENSE.txt">All rights reserved.</a> Free to play, not to copy, re-upload or modify. Made with Godot Engine.</footer>
+
+<script type="module" src="unlock.js"></script>
+</body>
+</html>

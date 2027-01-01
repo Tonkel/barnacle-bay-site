@@ -1,0 +1,21 @@
+Barnacle Bay
+Copyright (c) 2026 Tonkel. All rights reserved.
+
+You may download and play this game for free, for personal use.
+
+Without written permission from the copyright holder, you may not:
+- redistribute, sell, rent or re-upload the game or any part of it;
+- modify the game or create works based on it;
+- extract, copy or reuse its code, art, sounds or text;
+- claim the game or any part of it as your own.
+
+Recording, streaming and sharing gameplay footage is fine.
+
+THE GAME IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. TO THE EXTENT THE LAW ALLOWS, THE COPYRIGHT HOLDER IS NOT LIABLE FOR
+ANY DAMAGES ARISING FROM ITS USE.
+
+This game is made with Godot Engine, which is covered by its own license. That
+license, and those of the other software inside Godot, are in
+THIRD-PARTY-LICENSES.txt in each download. Nothing above limits the rights
+those licenses give you.
